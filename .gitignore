@@ -7,3 +7,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Tai lieu tra cuu rieng - giu tai may
+/Truy*.xlsx

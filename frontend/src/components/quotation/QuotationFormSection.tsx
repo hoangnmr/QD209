@@ -1,5 +1,5 @@
 import React from 'react';
-import { Customer, RowItem } from '../../types';
+import { Customer, Product, RowItem } from '../../types';
 import { TStrings } from '../../constants/quotationT';
 import { TariffItem } from './QuotationTariffModal';
 
@@ -21,7 +21,7 @@ interface Props {
   customers: Customer[];
   items: RowItem[];
   tariffList: TariffItem[];
-  services: Array<{ id: string; name: string; unit?: string; price?: number }>;
+  services: Product[];
   updateRow: (id: string, patch: Partial<RowItem>) => void;
   removeRow: (id: string) => void;
   addRow: () => void;
@@ -119,7 +119,7 @@ export default function QuotationFormSection({
                       >
                         <option value="">{t.selectService}</option>
                         {tariffList.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
-                        {tariffList.length === 0 && services.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                        {tariffList.length === 0 && services.map(s => <option key={s.id ?? s.name} value={s.name}>{s.name}</option>)}
                         <option value={t.otherService}>{t.otherService}</option>
                       </select>
                     </td>

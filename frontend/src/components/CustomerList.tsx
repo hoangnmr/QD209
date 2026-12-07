@@ -36,19 +36,19 @@ const CustomerList: React.FC<CustomerListProps> = ({ onCustomerToQuote }) => {
     setShowForm(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.taxCode) return;
     const newCustomer: Customer = { id: editingCustomer ? editingCustomer.id : Date.now().toString(), ...formData };
-    logiStorage.saveCustomer(newCustomer);
-    setCustomers(logiStorage.getCustomers());
+    await logiStorage.saveCustomer(newCustomer);
+    setCustomers(await logiStorage.getCustomers());
     setShowForm(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (window.confirm("Bạn có chắc chắn muốn xóa khách hàng này?")) {
-      logiStorage.deleteCustomer(id);
-      setCustomers(logiStorage.getCustomers());
+      await logiStorage.deleteCustomer(id);
+      setCustomers(await logiStorage.getCustomers());
     }
   };
 

@@ -106,4 +106,4 @@ export const T = {
 } as const;
 
 export type Lang = keyof typeof T;
-export type TStrings = typeof T.vi;
+export type TStrings = typeof T[Lang];

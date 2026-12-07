@@ -32,19 +32,19 @@ const ServiceCatalog: React.FC = () => {
     setShowForm(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.unit) return;
     const newService: Product = { id: editingService?.id || Date.now().toString(), ...formData, price: Number(formData.price) };
-    logiStorage.saveService(newService);
-    setServices(logiStorage.getServices());
+    await logiStorage.saveService(newService);
+    setServices(await logiStorage.getServices());
     setShowForm(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (window.confirm("Bạn có chắc chắn muốn xóa dịch vụ này?")) {
-      logiStorage.deleteService(id);
-      setServices(logiStorage.getServices());
+      await logiStorage.deleteService(id);
+      setServices(await logiStorage.getServices());
     }
   };
 
